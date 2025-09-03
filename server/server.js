@@ -39,3 +39,39 @@ app.get("/pigeons-breeds", async function (req, res) {
   const query = await db.query(`SELECT breed FROM pigeons;`);
   res.json(query.rows);
 });
+
+//
+//
+//
+
+// TODO: create (POST) new data in the database
+
+app.post("/add-pigeon", (req, res) => {
+  // We need an element to store the data coming from the client
+  const newPigeon = req.body; // body is the 'container' for what is coming from the client
+  // Then, a database query
+  // In our sql queries we can have placeholder params that we will replace with the actual values when the client send them
+  const query = db.query(
+    `INSERT INTO pigeons (breed, colour, type) VALUES ($1, $2, $3)`,
+    [
+      newPigeon.formValues.breed,
+      newPigeon.formValues.colour,
+      newPigeon.formValues.type,
+    ]
+  );
+  res.json("Data sent", query);
+});
+
+// TODO
+
+app.get("/pigeons-fancy", async (req, res) => {
+  // Query the db
+  const query = await db.query(
+    `SELECT breed, colour, type FROM pigeons WHERE type = $1`,
+    [
+      // Do NOT add values directly here for security risks. This is for demo purposes
+      "Fancy",
+    ]
+  );
+  res.json(query.rows);
+});
