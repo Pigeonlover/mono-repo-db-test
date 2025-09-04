@@ -9,7 +9,7 @@ const pigeonForm = document.getElementById("pigeon-form");
 pigeonForm.addEventListener("submit", handleSubmit);
 
 // 3) Handle the submit event
-function handleSubmit() {
+function handleSubmit(e) {
   // Prevent the data from going to the URL
   e.preventDefault();
 
@@ -17,13 +17,13 @@ function handleSubmit() {
   const formData = new FormData(pigeonForm); // This is the 'box' to store the input data
 
   // Fill the input data into the template object
-  const formValues = Object.fromEntries(formData);
+  const formValues = Object.fromEntries(formData.entries());
   console.log(formValues);
 
   // Send data to the server
   // There is a POST route in server ready to receive form values
   fetch("http://localhost:8080/add-pigeon", {
-    methhod: "POST",
+    method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
